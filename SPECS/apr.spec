@@ -6,7 +6,7 @@
 Summary: Apache Portable Runtime library
 Name: apr
 Version: 1.6.3
-Release: 10%{?dist}
+Release: 11%{?dist}
 # ASL 2.0: everything
 # ISC: network_io/apr-1.4.6/network_io/unix/inet_?to?.c
 # BSD with advertising: strings/apr_snprintf.c, strings/apr_fnmatch.c,
@@ -141,6 +141,9 @@ popd
 %{_datadir}/aclocal/*.m4
 
 %changelog
+* Thu Jun 11 2020 Joe Orton <jorton@redhat.com> - 1.6.3-11
+- only enable RTLD_DEEPBIND if $APR_DEEPBIND is set in env (#1845912)
+
 * Thu May 28 2020 Joe Orton <jorton@redhat.com> - 1.6.3-10
 - use RTLD_DEEPBIND in apr_dso_open() (#1819607)
 
