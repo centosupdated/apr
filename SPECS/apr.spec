@@ -6,7 +6,7 @@
 Summary: Apache Portable Runtime library
 Name: apr
 Version: 1.6.3
-Release: 9%{?dist}
+Release: 11%{?dist}
 # ASL 2.0: everything
 # ISC: network_io/apr-1.4.6/network_io/unix/inet_?to?.c
 # BSD with advertising: strings/apr_snprintf.c, strings/apr_fnmatch.c,
@@ -23,6 +23,7 @@ Patch2: apr-1.2.2-locktimeout.patch
 Patch3: apr-1.2.2-libdir.patch
 Patch4: apr-1.2.7-pkgconf.patch
 Patch5: apr-rh1539844.patch
+Patch6: apr-1.4.8-deepbind.patch
 BuildRequires: gcc, autoconf, libtool, libuuid-devel, python3-devel
 # To enable SCTP support
 BuildRequires: lksctp-tools-devel
@@ -52,6 +53,7 @@ C data structures and routines.
 %patch3 -p1 -b .libdir
 %patch4 -p1 -b .pkgconf
 %patch5 -p1 -b .rh1539844
+%patch6 -p1 -b .deepbind
 
 %build
 # regenerate configure script etc.
@@ -139,6 +141,12 @@ popd
 %{_datadir}/aclocal/*.m4
 
 %changelog
+* Thu Jun 11 2020 Joe Orton <jorton@redhat.com> - 1.6.3-11
+- only enable RTLD_DEEPBIND if $APR_DEEPBIND is set in env (#1845912)
+
+* Thu May 28 2020 Joe Orton <jorton@redhat.com> - 1.6.3-10
+- use RTLD_DEEPBIND in apr_dso_open() (#1819607)
+
 * Fri Feb  1 2019 Joe Orton <jorton@redhat.com> - 1.6.3-9
 - package install.sh, gen-build.py and config.* in -devel (#1669589)
 
