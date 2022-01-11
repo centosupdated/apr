@@ -6,7 +6,7 @@
 Summary: Apache Portable Runtime library
 Name: apr
 Version: 1.7.0
-Release: 10.5%{?dist}
+Release: 11%{?dist}
 # ASL 2.0: everything
 # ISC: network_io/apr-1.4.6/network_io/unix/inet_?to?.c
 # BSD with advertising: strings/apr_snprintf.c, strings/apr_fnmatch.c,
@@ -21,9 +21,8 @@ Patch1: apr-1.2.2-libdir.patch
 Patch2: apr-1.2.7-pkgconf.patch
 Patch3: apr-1.7.0-deepbind.patch
 Patch4: apr-1.7.0-r1891269+.patch
+Patch5: apr-1.7.0-r1894167.patch
 BuildRequires: gcc, autoconf, libtool, libuuid-devel, python3
-# To enable SCTP support
-BuildRequires: lksctp-tools-devel
 BuildRequires: make
 
 %description
@@ -49,6 +48,7 @@ C data structures and routines.
 %patch2 -p1 -b .pkgconf
 %patch3 -p1 -b .deepbind
 %patch4 -p1 -b .r1891269+
+%patch5 -p1 -b .r1894167
 
 %build
 # regenerate configure script etc.
@@ -62,7 +62,8 @@ export ac_cv_search_shm_open=no
         --includedir=%{_includedir}/apr-%{aprver} \
         --with-installbuilddir=%{_libdir}/apr-%{aprver}/build \
         --with-devrandom=/dev/urandom \
-        --disable-static
+        --disable-static \
+        --disable-sctp
 %{make_build}
 
 %install
@@ -135,6 +136,9 @@ popd
 %{_datadir}/aclocal/*.m4
 
 %changelog
+* Mon Dec  6 2021 Joe Orton <jorton@redhat.com> - 1.7.0-11
+- always disable SCTP support at build time (#1997107)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.7.0-10.5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
